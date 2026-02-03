@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile | MechTrade</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <a href="index.html" style="text-decoration:none;">
+            <div class="logo">MECH<span style="color:white;">TRADE</span></div>
+        </a>
+        <div class="mobile-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="marketplace.html">Marketplace</a>
+            <a href="contracts.html">Contracts</a>
+            <a href="forum.html">Forum</a>
+            <a href="profile.html" class="active">Profile</a>
+        </nav>
+        <button onclick="handleLogout()" class="btn-primary">Sign Out</button>
+    </header>
+
+    <!-- Profile Dashboard -->
+    <div class="profile-container">
+
+        <!-- Sidebar -->
+        <aside class="profile-sidebar">
+            <div class="user-card-profile">
+                <div class="profile-avatar" id="profile-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h3 id="profile-name">User Name</h3>
+                <span class="role-badge" id="profile-role">Role</span>
+                <p id="profile-email" style="color:#aaa; margin-top:0.5rem; font-size:0.9rem;"></p>
+                <p id="profile-joined" style="color:#888; font-size:0.85rem;"></p>
+                <a href="edit-profile.html" class="btn-secondary w-100" style="margin-top:1rem; text-align:center; display:block;">Edit Profile</a>
+            </div>
+
+            <div class="profile-stats">
+                <div class="stat-row">
+                    <span>Contracts Signed</span>
+                    <span style="color:white; font-weight:bold;">12</span>
+                </div>
+                <div class="stat-row">
+                    <span>Active Listings</span>
+                    <span style="color:white; font-weight:bold;">3</span>
+                </div>
+                <div class="stat-row">
+                    <span>Total Spend</span>
+                    <span style="color:var(--primary-color); font-weight:bold;">$45k</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="profile-content">
+
+            <!-- Tab Navigation -->
+            <div class="profile-tabs">
+                <button class="profile-tab active" onclick="switchProfileTab('activity')">Activity</button>
+                <button class="profile-tab" onclick="switchProfileTab('contracts')">Contracts</button>
+                <button class="profile-tab" onclick="switchProfileTab('bids')">My Bids</button>
+                <button class="profile-tab" onclick="switchProfileTab('marketplace')">Marketplace</button>
+                <button class="profile-tab" onclick="switchProfileTab('security')">Security</button>
+            </div>
+
+            <!-- TAB 1: ACTIVITY TIMELINE -->
+            <div id="tab-activity" class="profile-section active">
+                <h2 class="section-heading">Recent Activity</h2>
+                <div class="timeline">
+                    <!-- Item 1 -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fas fa-file-signature"></i></div>
+                        <div class="timeline-content">
+                            <h4>Contract Signed</h4>
+                            <p>You signed the agreement for <strong>"Factory HVAC Installation"</strong>.</p>
+                            <span class="time">2 hours ago</span>
+                        </div>
+                    </div>
+                    <!-- Item 2 -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon secondary"><i class="fas fa-gavel"></i></div>
+                        <div class="timeline-content">
+                            <h4>Bid Won</h4>
+                            <p>Your bid for <strong>"CNC Machine Maintenance"</strong> was accepted.</p>
+                            <span class="time">5 hours ago</span>
+                        </div>
+                    </div>
+                    <!-- Item 3 -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon secondary"><i class="fas fa-shopping-cart"></i></div>
+                        <div class="timeline-content">
+                            <h4>Order Placed</h4>
+                            <p>Purchased <strong>500 Units of Industrial Steel Gear Set</strong>.</p>
+                            <span class="time">3 days ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: CONTRACTS (Enhanced) -->
+            <div id="tab-contracts" class="profile-section">
+                <div class="section-header-flex">
+                    <h2 class="section-heading">Active Contracts</h2>
+                    <div style="display:flex; gap:10px;">
+                        <a href="contract-create.html" class="btn-primary small" style="text-decoration:none;"><i
+                                class="fas fa-plus"></i> New Contract</a>
+                        <button class="btn-secondary small"><i class="fas fa-download"></i> Export Report</button>
+                    </div>
+                </div>
+
+                <div class="history-block">
+                    <div class="filter-bar">
+                        <input type="text" placeholder="Search contracts..." class="filter-input">
+                        <select class="filter-select">
+                            <option>All Statuses</option>
+                            <option>Active</option>
+                            <option>Completed</option>
+                            <option>Draft</option>
+                        </select>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Contract ID</th>
+                                <th>Title</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Amount</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>MT-24-892</td>
+                                <td>Factory HVAC Installation</td>
+                                <td>Jan 12, 2026</td>
+                                <td><span class="status-badge active">Active</span></td>
+                                <td>$45,000</td>
+                                <td><button class="action-btn-small" title="Download PDF"><i
+                                            class="fas fa-file-pdf"></i></button></td>
+                            </tr>
+                            <tr>
+                                <td>MT-23-441</td>
+                                <td>Warehouse Racking Setup</td>
+                                <td>Nov 05, 2025</td>
+                                <td><span class="status-badge completed">Completed</span></td>
+                                <td>$12,500</td>
+                                <td><button class="action-btn-small" title="View"><i class="fas fa-eye"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 3: MY BIDS (New) -->
+            <div id="tab-bids" class="profile-section">
+                <h2 class="section-heading">My Bids</h2>
+                <div class="history-block">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Tender Title</th>
+                                <th>Client</th>
+                                <th>Bid Amount</th>
+                                <th>Submitted</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>CNC Machine Maintenance</td>
+                                <td>Apex Manufacturing</td>
+                                <td>$3,200</td>
+                                <td>Jan 14, 2026</td>
+                                <td><span class="status-badge won">Won</span></td>
+                                <td><button class="action-btn-small"><i class="fas fa-paper-plane"></i></button></td>
+                            </tr>
+                            <tr>
+                                <td>Electrical Rewiring Phase 2</td>
+                                <td>Global Tech Corp</td>
+                                <td>$15,000</td>
+                                <td>Jan 10, 2026</td>
+                                <td><span class="status-badge pending">Pending</span></td>
+                                <td><button class="action-btn-small"><i class="fas fa-edit"></i></button></td>
+                            </tr>
+                            <tr>
+                                <td>Steel Beam Supply</td>
+                                <td>BuildRight Inc.</td>
+                                <td>$8,500</td>
+                                <td>Jan 05, 2026</td>
+                                <td><span class="status-badge lost">Lost</span></td>
+                                <td><button class="action-btn-small"><i class="fas fa-trash"></i></button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 4: MARKETPLACE (New) -->
+            <div id="tab-marketplace" class="profile-section">
+                <div class="section-header-flex">
+                    <h2 class="section-heading">Marketplace History</h2>
+                    <div style="display:flex; gap:10px;">
+                        <a href="market-create.html" class="btn-primary small" style="text-decoration:none;"><i
+                                class="fas fa-plus"></i> Sell Item</a>
+                        <button class="btn-secondary small"><i class="fas fa-print"></i> Print Invoice</button>
+                    </div>
+                </div>
+
+                <div class="history-block">
+                    <h4><i class="fas fa-shopping-bag"></i> Purchases & Sales</h4>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Item Name</th>
+                                <th>Type</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>ORD-5521</td>
+                                <td>Industrial Steel Gear Set (500 units)</td>
+                                <td>Purchase</td>
+                                <td>Jan 12, 2026</td>
+                                <td><span class="status-badge paid">Shipped</span></td>
+                                <td>$450.00</td>
+                            </tr>
+                            <tr>
+                                <td>ORD-5502</td>
+                                <td>Hydraulic Pump V2</td>
+                                <td>Sale</td>
+                                <td>Jan 08, 2026</td>
+                                <td><span class="status-badge completed">Delivered</span></td>
+                                <td>$1,200.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 3: SECURITY -->
+            <div id="tab-security" class="profile-section">
+                <h2 class="section-heading">Security Center</h2>
+
+                <div class="security-card">
+                    <h3>Login History</h3>
+                    <div class="log-list">
+                        <div class="log-item">
+                            <span class="log-device"><i class="fas fa-desktop"></i> Windows PC - Chrome</span>
+                            <span class="log-ip">192.168.1.45</span>
+                            <span class="log-time">Active Now</span>
+                        </div>
+                        <div class="log-item">
+                            <span class="log-device"><i class="fas fa-mobile-alt"></i> iPhone 13 - Safari</span>
+                            <span class="log-ip">10.0.0.12</span>
+                            <span class="log-time">2 days ago</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="security-card">
+                    <h3>Change Password</h3>
+                    <div class="form-group">
+                        <label>Current Password</label>
+                        <input type="password" placeholder="********">
+                    </div>
+                    <div class="form-group">
+                        <label>New Password</label>
+                        <input type="password" placeholder="********">
+                    </div>
+                    <button class="btn-primary">Update Password</button>
+                </div>
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script>
+        function switchProfileTab(tabName) {
+            // Hide all sections
+            document.querySelectorAll('.profile-section').forEach(el => el.classList.remove('active'));
+            // Deactivate all buttons
+            document.querySelectorAll('.profile-tab').forEach(el => el.classList.remove('active'));
+
+            // Show target
+            document.getElementById('tab-' + tabName).classList.add('active');
+            // Activate button
+            const btn = Array.from(document.querySelectorAll('.profile-tab')).find(b => b.innerText.toLowerCase().includes(tabName) || b.textContent.toLowerCase() === tabName);
+            if (btn) btn.classList.add('active');
+            // Fallback if specific button finding is tricky
+            event.target.classList.add('active');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = checkSession();
+            if (!user) return;
+
+            const nameEl = document.getElementById('profile-name');
+            const roleEl = document.getElementById('profile-role');
+            const emailEl = document.getElementById('profile-email');
+            const joinedEl = document.getElementById('profile-joined');
+            const avatarEl = document.getElementById('profile-avatar');
+
+            if (nameEl) nameEl.textContent = user.name;
+            if (roleEl) roleEl.textContent = user.role;
+            if (emailEl) emailEl.textContent = user.email;
+
+            if (avatarEl) {
+                const initial = (user.name || user.email || '?').charAt(0).toUpperCase();
+                avatarEl.textContent = initial;
+            }
+
+            const dbJson = localStorage.getItem('mechtrade_users');
+            if (dbJson && joinedEl) {
+                const users = JSON.parse(dbJson);
+                const fullUser = users.find(u => u.email === user.email);
+                if (fullUser && fullUser.joined) {
+                    const date = new Date(fullUser.joined);
+                    joinedEl.textContent = `Member since ${date.getFullYear()}`;
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

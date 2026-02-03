@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile | MechTrade</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <header>
+        <a href="index.html" style="text-decoration:none;">
+            <div class="logo">MECH<span style="color:white;">TRADE</span></div>
+        </a>
+        <div class="mobile-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="marketplace.html">Marketplace</a>
+            <a href="contracts.html">Contracts</a>
+            <a href="forum.html">Forum</a>
+            <a href="profile.html" class="active">Profile</a>
+        </nav>
+        <button onclick="handleLogout()" class="btn-primary">Sign Out</button>
+    </header>
+
+    <div class="profile-container">
+        <aside class="profile-sidebar">
+            <div class="user-card-profile">
+                <div class="profile-avatar" id="sidebar-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h3 id="sidebar-name">User Name</h3>
+                <span class="role-badge" id="sidebar-role">Role</span>
+                <p id="sidebar-email" style="color:#aaa; margin-top:0.5rem; font-size:0.9rem;"></p>
+                <a href="profile.html" class="btn-secondary w-100" style="margin-top:1rem; text-align:center; display:block;">Back to Profile</a>
+            </div>
+        </aside>
+
+        <main class="profile-content">
+            <h2 class="section-heading">Edit Profile</h2>
+            <form id="edit-profile-form">
+                <div class="content-section">
+                    <h3>Personal Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-name">Full Name</label>
+                            <input type="text" id="edit-name" placeholder="Your full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-username">Username</label>
+                            <input type="text" id="edit-username" placeholder="Username">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-email">Email</label>
+                            <input type="email" id="edit-email" placeholder="you@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-phone">Phone Number</label>
+                            <input type="tel" id="edit-phone" placeholder="+1 234 567 890">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-dob">Date of Birth</label>
+                            <input type="date" id="edit-dob">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>Profile Media</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-avatar">Profile Picture</label>
+                            <input type="file" id="edit-avatar" class="file-input-custom" accept="image/*">
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-cover">Cover Photo</label>
+                            <input type="file" id="edit-cover" class="file-input-custom" accept="image/*">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-bio">Short Bio</label>
+                        <textarea id="edit-bio" rows="3" placeholder="Tell others a bit about you"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-gender">Gender</label>
+                            <select id="edit-gender">
+                                <option value="">Select</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Non-binary">Non-binary</option>
+                                <option value="Prefer not to say">Prefer not to say</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-pronouns">Pronouns</label>
+                            <input type="text" id="edit-pronouns" placeholder="e.g. she/her, he/him, they/them">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>Account Settings</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-current-password">Current Password</label>
+                            <input type="password" id="edit-current-password" placeholder="Current password">
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-new-password">New Password</label>
+                            <input type="password" id="edit-new-password" placeholder="New password">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Linked Accounts</label>
+                            <div class="settings-toggle">
+                                <label>
+                                    <input type="checkbox" id="linked-google">
+                                    <span>Google</span>
+                                </label>
+                                <label>
+                                    <input type="checkbox" id="linked-linkedin">
+                                    <span>LinkedIn</span>
+                                </label>
+                                <label>
+                                    <input type="checkbox" id="linked-github">
+                                    <span>GitHub</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Privacy</label>
+                            <div class="settings-toggle">
+                                <label>
+                                    <span>Profile visibility</span>
+                                    <select id="privacy-visibility">
+                                        <option value="public">Public</option>
+                                        <option value="contacts">Contacts only</option>
+                                        <option value="private">Private</option>
+                                    </select>
+                                </label>
+                                <label>
+                                    <input type="checkbox" id="privacy-show-email" checked>
+                                    <span>Show email on profile</span>
+                                </label>
+                                <label>
+                                    <input type="checkbox" id="privacy-show-activity" checked>
+                                    <span>Show activity timeline</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Notifications</label>
+                            <div class="settings-toggle">
+                                <label>
+                                    <input type="checkbox" id="notif-email" checked>
+                                    <span>Email updates</span>
+                                </label>
+                                <label>
+                                    <input type="checkbox" id="notif-sms">
+                                    <span>SMS alerts</span>
+                                </label>
+                                <label>
+                                    <input type="checkbox" id="notif-product" checked>
+                                    <span>Product announcements</span>
+                                </label>
+                                <label>
+                                    <input type="checkbox" id="notif-marketing">
+                                    <span>Marketing offers</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>Social & Links</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="social-twitter">Twitter</label>
+                            <input type="url" id="social-twitter" placeholder="https://twitter.com/username">
+                        </div>
+                        <div class="form-group">
+                            <label for="social-linkedin">LinkedIn</label>
+                            <input type="url" id="social-linkedin" placeholder="https://linkedin.com/in/username">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="link-website">Website</label>
+                            <input type="url" id="link-website" placeholder="https://your-company.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="link-portfolio">Portfolio</label>
+                            <input type="url" id="link-portfolio" placeholder="https://portfolio.example.com">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>Preferences</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pref-language">Language</label>
+                            <select id="pref-language">
+                                <option value="en">English</option>
+                                <option value="es">Spanish</option>
+                                <option value="fr">French</option>
+                                <option value="de">German</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="pref-theme">Theme</label>
+                            <select id="pref-theme">
+                                <option value="dark">Dark</option>
+                                <option value="light">Light</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top:1.5rem; display:flex; gap:1rem; justify-content:flex-end;">
+                    <a href="profile.html" class="btn-secondary">Cancel</a>
+                    <button type="submit" class="btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sessionUser = checkSession();
+            if (!sessionUser) {
+                window.location.href = 'auth.html';
+                return;
+            }
+
+            if (typeof applyUserPreferences === 'function') {
+                applyUserPreferences();
+            }
+
+            const record = typeof getCurrentUserRecord === 'function' ? getCurrentUserRecord() : null;
+            if (!record) return;
+
+            let user = record.user;
+
+            const name = user.name || sessionUser.name;
+            const role = user.role || sessionUser.role;
+            const email = user.email || sessionUser.email;
+
+            const nameEl = document.getElementById('sidebar-name');
+            const roleEl = document.getElementById('sidebar-role');
+            const emailEl = document.getElementById('sidebar-email');
+            const avatarEl = document.getElementById('sidebar-avatar');
+
+            if (nameEl) nameEl.textContent = name;
+            if (roleEl) roleEl.textContent = role;
+            if (emailEl) emailEl.textContent = email;
+            if (avatarEl) {
+                if (user.avatar) {
+                    avatarEl.style.backgroundImage = `url(${user.avatar})`;
+                    avatarEl.style.backgroundSize = 'cover';
+                    avatarEl.style.backgroundPosition = 'center';
+                    avatarEl.textContent = '';
+                } else {
+                    const initial = (name || email || '?').charAt(0).toUpperCase();
+                    avatarEl.textContent = initial;
+                }
+            }
+
+            const nameInput = document.getElementById('edit-name');
+            const usernameInput = document.getElementById('edit-username');
+            const emailInput = document.getElementById('edit-email');
+            const phoneInput = document.getElementById('edit-phone');
+            const dobInput = document.getElementById('edit-dob');
+            const bioInput = document.getElementById('edit-bio');
+            const genderSelect = document.getElementById('edit-gender');
+            const pronounsInput = document.getElementById('edit-pronouns');
+            const twitterInput = document.getElementById('social-twitter');
+            const linkedinInput = document.getElementById('social-linkedin');
+            const websiteInput = document.getElementById('link-website');
+            const portfolioInput = document.getElementById('link-portfolio');
+            const languageSelect = document.getElementById('pref-language');
+            const themeSelect = document.getElementById('pref-theme');
+            const visibilitySelect = document.getElementById('privacy-visibility');
+            const showEmailCheckbox = document.getElementById('privacy-show-email');
+            const showActivityCheckbox = document.getElementById('privacy-show-activity');
+            const notifEmailCheckbox = document.getElementById('notif-email');
+            const notifSmsCheckbox = document.getElementById('notif-sms');
+            const notifProductCheckbox = document.getElementById('notif-product');
+            const notifMarketingCheckbox = document.getElementById('notif-marketing');
+            const linkedGoogleCheckbox = document.getElementById('linked-google');
+            const linkedLinkedinCheckbox = document.getElementById('linked-linkedin');
+            const linkedGithubCheckbox = document.getElementById('linked-github');
+
+            if (nameInput) nameInput.value = user.name || '';
+            if (usernameInput) usernameInput.value = user.username || '';
+            if (emailInput) emailInput.value = user.email || '';
+            if (phoneInput) phoneInput.value = user.phone || '';
+            if (dobInput && user.dob) dobInput.value = user.dob;
+            if (bioInput) bioInput.value = user.bio || '';
+            if (genderSelect && user.gender) genderSelect.value = user.gender;
+            if (pronounsInput) pronounsInput.value = user.pronouns || '';
+
+            if (twitterInput) twitterInput.value = user.social && user.social.twitter ? user.social.twitter : '';
+            if (linkedinInput) linkedinInput.value = user.social && user.social.linkedin ? user.social.linkedin : '';
+            if (websiteInput) websiteInput.value = user.website || '';
+            if (portfolioInput) portfolioInput.value = user.portfolio || '';
+
+            if (languageSelect && user.language) languageSelect.value = user.language;
+            if (themeSelect && user.theme) themeSelect.value = user.theme;
+
+            if (visibilitySelect && user.privacy && user.privacy.profileVisibility) visibilitySelect.value = user.privacy.profileVisibility;
+            if (showEmailCheckbox) showEmailCheckbox.checked = user.privacy ? !!user.privacy.showEmail : true;
+            if (showActivityCheckbox) showActivityCheckbox.checked = user.privacy ? !!user.privacy.showActivity : true;
+
+            if (notifEmailCheckbox) notifEmailCheckbox.checked = user.notifications ? !!user.notifications.email : true;
+            if (notifSmsCheckbox) notifSmsCheckbox.checked = user.notifications ? !!user.notifications.sms : false;
+            if (notifProductCheckbox) notifProductCheckbox.checked = user.notifications ? !!user.notifications.productUpdates : true;
+            if (notifMarketingCheckbox) notifMarketingCheckbox.checked = user.notifications ? !!user.notifications.marketing : false;
+
+            if (linkedGoogleCheckbox) linkedGoogleCheckbox.checked = user.linkedAccounts ? !!user.linkedAccounts.google : false;
+            if (linkedLinkedinCheckbox) linkedLinkedinCheckbox.checked = user.linkedAccounts ? !!user.linkedAccounts.linkedin : false;
+            if (linkedGithubCheckbox) linkedGithubCheckbox.checked = user.linkedAccounts ? !!user.linkedAccounts.github : false;
+
+            const form = document.getElementById('edit-profile-form');
+            if (!form) return;
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const record = typeof getCurrentUserRecord === 'function' ? getCurrentUserRecord() : null;
+                if (!record) return;
+
+                const current = record.user;
+                const users = record.users;
+                const index = record.index;
+
+                const updated = Object.assign({}, current);
+
+                if (nameInput) updated.name = nameInput.value.trim() || current.name;
+                if (usernameInput) updated.username = usernameInput.value.trim();
+                if (emailInput) updated.email = emailInput.value.trim();
+                if (phoneInput) updated.phone = phoneInput.value.trim();
+                if (dobInput) updated.dob = dobInput.value;
+                if (bioInput) updated.bio = bioInput.value.trim();
+                if (genderSelect) updated.gender = genderSelect.value;
+                if (pronounsInput) updated.pronouns = pronounsInput.value.trim();
+
+                updated.social = updated.social || {};
+                if (twitterInput) updated.social.twitter = twitterInput.value.trim();
+                if (linkedinInput) updated.social.linkedin = linkedinInput.value.trim();
+                if (websiteInput) updated.website = websiteInput.value.trim();
+                if (portfolioInput) updated.portfolio = portfolioInput.value.trim();
+
+                if (languageSelect) updated.language = languageSelect.value || 'en';
+                if (themeSelect) updated.theme = themeSelect.value || 'dark';
+
+                updated.privacy = updated.privacy || {};
+                if (visibilitySelect) updated.privacy.profileVisibility = visibilitySelect.value;
+                if (showEmailCheckbox) updated.privacy.showEmail = showEmailCheckbox.checked;
+                if (showActivityCheckbox) updated.privacy.showActivity = showActivityCheckbox.checked;
+
+                updated.notifications = updated.notifications || {};
+                if (notifEmailCheckbox) updated.notifications.email = notifEmailCheckbox.checked;
+                if (notifSmsCheckbox) updated.notifications.sms = notifSmsCheckbox.checked;
+                if (notifProductCheckbox) updated.notifications.productUpdates = notifProductCheckbox.checked;
+                if (notifMarketingCheckbox) updated.notifications.marketing = notifMarketingCheckbox.checked;
+
+                updated.linkedAccounts = updated.linkedAccounts || {};
+                if (linkedGoogleCheckbox) updated.linkedAccounts.google = linkedGoogleCheckbox.checked;
+                if (linkedLinkedinCheckbox) updated.linkedAccounts.linkedin = linkedLinkedinCheckbox.checked;
+                if (linkedGithubCheckbox) updated.linkedAccounts.github = linkedGithubCheckbox.checked;
+
+                const currentPasswordInput = document.getElementById('edit-current-password');
+                const newPasswordInput = document.getElementById('edit-new-password');
+
+                if ((currentPasswordInput && currentPasswordInput.value) || (newPasswordInput && newPasswordInput.value)) {
+                    if (!currentPasswordInput || !currentPasswordInput.value || !newPasswordInput || !newPasswordInput.value) {
+                        alert('To change password, fill in both current and new password.');
+                        return;
+                    }
+
+                    const currentHash = await hashPassword(currentPasswordInput.value);
+                    if (currentHash !== current.passwordHash) {
+                        alert('Current password is incorrect.');
+                        return;
+                    }
+
+                    if (newPasswordInput.value.length < 8) {
+                        alert('New password must be at least 8 characters.');
+                        return;
+                    }
+
+                    const newHash = await hashPassword(newPasswordInput.value);
+                    updated.passwordHash = newHash;
+                }
+
+                const avatarInput = document.getElementById('edit-avatar');
+                const coverInput = document.getElementById('edit-cover');
+
+                function readFileAsDataUrl(file) {
+                    return new Promise((resolve, reject) => {
+                        const reader = new FileReader();
+                        reader.onload = () => resolve(reader.result);
+                        reader.onerror = () => reject(reader.error);
+                        reader.readAsDataURL(file);
+                    });
+                }
+
+                if (avatarInput && avatarInput.files && avatarInput.files[0]) {
+                    try {
+                        updated.avatar = await readFileAsDataUrl(avatarInput.files[0]);
+                    } catch (e) {
+                    }
+                }
+
+                if (coverInput && coverInput.files && coverInput.files[0]) {
+                    try {
+                        updated.cover = await readFileAsDataUrl(coverInput.files[0]);
+                    } catch (e) {
+                    }
+                }
+
+                users[index] = updated;
+                localStorage.setItem('mechtrade_users', JSON.stringify(users));
+
+                if (typeof updateSessionFromUser === 'function') {
+                    updateSessionFromUser(updated);
+                }
+
+                if (typeof applyUserPreferences === 'function') {
+                    applyUserPreferences();
+                }
+
+                alert('Profile updated successfully.');
+
+                if (nameEl) nameEl.textContent = updated.name;
+                if (roleEl) roleEl.textContent = updated.role;
+                if (emailEl) emailEl.textContent = updated.email;
+                if (avatarEl) {
+                    if (updated.avatar) {
+                        avatarEl.style.backgroundImage = `url(${updated.avatar})`;
+                        avatarEl.style.backgroundSize = 'cover';
+                        avatarEl.style.backgroundPosition = 'center';
+                        avatarEl.textContent = '';
+                    } else {
+                        const initial = (updated.name || updated.email || '?').charAt(0).toUpperCase();
+                        avatarEl.textContent = initial;
+                        avatarEl.style.backgroundImage = '';
+                    }
+                }
+
+                if (currentPasswordInput) currentPasswordInput.value = '';
+                if (newPasswordInput) newPasswordInput.value = '';
+                if (avatarInput) avatarInput.value = '';
+                if (coverInput) coverInput.value = '';
+            });
+        });
+    </script>
+</body>
+
+</html>

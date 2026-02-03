@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contracts & Tenders | MechTrade</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <a href="index.html" style="text-decoration:none;">
+            <div class="logo">MECH<span style="color:white;">TRADE</span></div>
+        </a>
+        <div class="mobile-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="marketplace.html">Marketplace</a>
+            <a href="contracts.html" class="active">Contracts</a>
+            <a href="forum.html">Forum</a>
+            <a href="profile.html">Profile</a>
+        </nav>
+        <div style="display:flex; gap:1rem;">
+            <a href="contract-create.html" class="btn-secondary">Create Contract</a>
+            <a href="market-create.html" class="btn-primary">Post Ad</a>
+        </div>
+    </header>
+
+    <!-- Contract Banner -->
+    <section class="contract-banner">
+        <div class="overlay"></div>
+        <div class="banner-content">
+            <h1>Industrial Contracting</h1>
+            <p>Secure Engineering Contracts & Tenders.</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="contract-container">
+
+        <!-- Toggle Tabs -->
+        <div class="contract-tabs">
+            <button class="tab-btn active" onclick="switchTab('hire')">I want to Hire</button>
+            <button class="tab-btn" onclick="switchTab('work')">I want Work</button>
+        </div>
+
+        <!-- Section: Post Tender (Hire) -->
+        <section id="hire-section" class="tab-content active">
+            <div class="form-box">
+                <h2><i class="fas fa-file-signature"></i> Post a Tender</h2>
+                <p>Describe your project requirements to receive bids from verified engineering firms.</p>
+                <form onsubmit="return requireLoginForTender(event)">
+                    <div class="form-group">
+                        <label>Project Title</label>
+                        <input type="text" placeholder="e.g. Factory HVAC Installation">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Budget Estimate ($)</label>
+                            <input type="number" placeholder="50000">
+                        </div>
+                        <div class="form-group">
+                            <label>Duration</label>
+                            <select>
+                                <option>Less than 1 month</option>
+                                <option>1-3 Months</option>
+                                <option>3-6 Months</option>
+                                <option>6+ Months</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Detailed Description</label>
+                        <textarea rows="5" placeholder="Include technical specifications..."></textarea>
+                    </div>
+                    <button class="btn-primary" style="width: 100%;">Publish Tender</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Section: Active Tenders (Work) -->
+        <section id="work-section" class="tab-content" style="display: block;">
+            <div class="grid-container" style="padding: 0;">
+
+                <!-- Tender 1 -->
+                <div class="tender-card hidden" onclick="window.location.href='contract-details.html'"
+                    style="cursor:pointer; transition-delay: 100ms;">
+                    <div class="tender-header">
+                        <h3>Steel Mill Maintenance</h3>
+                        <span class="status-open">Open</span>
+                    </div>
+                    <div class="tender-meta">
+                        <span><i class="fas fa-building"></i> MetalCore Ind.</span>
+                        <span class="price">$200k</span>
+                    </div>
+                    <p>Annual maintenance of rolling mill machinery. Hydraulic systems and gearbox overhauls.</p>
+                    <div class="tender-actions">
+                        <span class="deadline"><i class="far fa-clock"></i> Oct 15</span>
+                        <button class="btn-secondary">Bid Now</button>
+                    </div>
+                </div>
+
+                <!-- Tender 2 -->
+                <div class="tender-card hidden" onclick="window.location.href='contract-details.html'"
+                    style="cursor:pointer; transition-delay: 200ms;">
+                    <div class="tender-header">
+                        <h3>Warehouse Automation</h3>
+                        <span class="status-open">Open</span>
+                    </div>
+                    <div class="tender-meta">
+                        <span><i class="fas fa-building"></i> LogisticsPro</span>
+                        <span class="price">$1.2M</span>
+                    </div>
+                    <p>Turnkey installation of AS/RS system. Racking, cranes, and software integration.</p>
+                    <div class="tender-actions">
+                        <span class="deadline"><i class="far fa-clock"></i> Nov 20</span>
+                        <button class="btn-secondary">Bid Now</button>
+                    </div>
+                </div>
+
+                <!-- Tender 3 -->
+                <div class="tender-card hidden" onclick="window.location.href='contract-details.html'"
+                    style="cursor:pointer; transition-delay: 300ms;">
+                    <div class="tender-header">
+                        <h3>Solar Electrical Audit</h3>
+                        <span class="status-closed">Urgent</span>
+                    </div>
+                    <div class="tender-meta">
+                        <span><i class="fas fa-building"></i> GreenEnergy</span>
+                        <span class="price">$45k</span>
+                    </div>
+                    <p>Urgent audit of 50MW solar farm. Testing inverters and transformers.</p>
+                    <div class="tender-actions">
+                        <span class="deadline"><i class="far fa-clock"></i> Sept 25</span>
+                        <button class="btn-secondary">Bid Now</button>
+                    </div>
+                </div>
+
+                <!-- Tender 4 -->
+                <div class="tender-card hidden" onclick="window.location.href='contract-details.html'"
+                    style="cursor:pointer; transition-delay: 400ms;">
+                    <div class="tender-header">
+                        <h3>Pipe Fabrication</h3>
+                        <span class="status-open">Open</span>
+                    </div>
+                    <div class="tender-meta">
+                        <span><i class="fas fa-building"></i> ChemTech</span>
+                        <span class="price">$300k</span>
+                    </div>
+                    <p>SS316 piping for reactor cooling loop. ASME B31.3 standards required.</p>
+                    <div class="tender-actions">
+                        <span class="deadline"><i class="far fa-clock"></i> Dec 10</span>
+                        <button class="btn-secondary">Bid Now</button>
+                    </div>
+                </div>
+
+                <!-- Tender 5 -->
+                <div class="tender-card hidden" onclick="window.location.href='contract-details.html'"
+                    style="cursor:pointer; transition-delay: 500ms;">
+                    <div class="tender-header">
+                        <h3>Heavy Duty Conveyor</h3>
+                        <span class="status-open">Open</span>
+                    </div>
+                    <div class="tender-meta">
+                        <span><i class="fas fa-building"></i> MiningCorp</span>
+                        <span class="price">$180k</span>
+                    </div>
+                    <p>Fabrication of 50m heavy duty belt conveyor for mining output.</p>
+                    <div class="tender-actions">
+                        <span class="deadline"><i class="far fa-clock"></i> Jan 05</span>
+                        <button class="btn-secondary">Bid Now</button>
+                    </div>
+                </div>
+
+                <!-- Tender 6 -->
+                <div class="tender-card hidden" onclick="window.location.href='contract-details.html'"
+                    style="cursor:pointer; transition-delay: 600ms;">
+                    <div class="tender-header">
+                        <h3>Factory HVAC Retrofit</h3>
+                        <span class="status-open">Open</span>
+                    </div>
+                    <div class="tender-meta">
+                        <span><i class="fas fa-building"></i> AutoWorks</span>
+                        <span class="price">$450k</span>
+                    </div>
+                    <p>Complete ventilation upgrade for 200,000 sq ft assembly plant.</p>
+                    <div class="tender-actions">
+                        <span class="deadline"><i class="far fa-clock"></i> Feb 15</span>
+                        <button class="btn-secondary">Bid Now</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <div class="logo">MECH<span style="color:white;">TRADE</span></div>
+                <p style="margin-top: 1rem;">Connecting the industrial world.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="marketplace.html">Marketplace</a></li>
+                    <li><a href="forum.html">Forum</a></li>
+                    <li><a href="contracts.html">Contracts</a></li>
+                    <li><a href="#">Pricing</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Safety</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="#">info@mechtrade.com</a></li>
+                    <li><a href="#">+1 234 567 890</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 MechTrade. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script>
+        function requireLoginForTender(e) {
+            const user = checkSession();
+            if (!user) {
+                e.preventDefault();
+                alert('You must be logged in to publish a tender.');
+                window.location.href = 'auth.html';
+                return false;
+            }
+            return true;
+        }
+
+        function switchTab(tab) {
+            // Hide all
+            document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+
+            // Show active
+            document.getElementById(tab + '-section').style.display = 'block';
+            document.querySelector(`button[onclick="switchTab('${tab}')"]`).classList.add('active');
+        }
+
+        // Init
+        switchTab('hire');
+    </script>
+</body>
+
+</html>

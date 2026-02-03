@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Ad | MechTrade</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <a href="index.html" style="text-decoration:none;">
+            <div class="logo">MECH<span style="color:white;">TRADE</span></div>
+        </a>
+        <div class="mobile-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="marketplace.html" class="active">Marketplace</a>
+            <a href="contracts.html">Contracts</a>
+            <a href="forum.html">Forum</a>
+            <a href="profile.html">Profile</a>
+        </nav>
+        <div class="header-actions">
+            <a href="marketplace.html" class="btn-secondary">Cancel</a>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="create-contract-wrapper">
+
+        <!-- Left Side: Form -->
+        <div class="editor-panel">
+            <div class="editor-header">
+                <h2><i class="fas fa-tag"></i> Listing Details</h2>
+                <p>Create your marketplace listing.</p>
+            </div>
+
+            <form id="market-form">
+
+                <div class="form-section">
+                    <h3>Product Info</h3>
+                    <div class="form-group">
+                        <label>Product Title</label>
+                        <input type="text" id="input-title" placeholder="e.g. Industrial Hydraulic Pump"
+                            value="Industrial Item Name">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Price ($)</label>
+                            <input type="number" id="input-price" placeholder="0.00" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Condition</label>
+                            <select id="input-condition">
+                                <option value="New">New</option>
+                                <option value="Used - Good">Used - Good</option>
+                                <option value="Refurbished">Refurbished</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="input-category">
+                            <option>Industrial Machinery</option>
+                            <option>Tools & Parts</option>
+                            <option>Raw Materials</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Media & Description</h3>
+                    <div class="form-group">
+                        <label>Upload Image</label>
+                        <input type="file" id="input-image" class="file-input-custom">
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="input-desc" rows="5" placeholder="Describe the item specs..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions" style="margin-top: 2rem;">
+                    <button type="button" class="btn-primary w-100"
+                        onclick="showToast('Listing Published Successfully!', 'success')">Publish
+                        Listing</button>
+                </div>
+
+            </form>
+        </div>
+
+        <!-- Right Side: Preview -->
+        <div class="preview-panel" style="justify-content: center; align-items: center; background: #111;">
+            <div class="preview-header-bar">
+                <span><i class="fas fa-eye"></i> Live Preview</span>
+            </div>
+
+            <!-- Reusing Listing Card Style -->
+            <div class="listing-card" style="width: 320px; pointer-events: none;">
+                <div class="card-image">
+                    <img src="https://via.placeholder.com/300x200?text=Product+Image" alt="Preview" id="display-image">
+                    <span class="card-badge" id="display-condition">New</span>
+                </div>
+                <div class="card-content">
+                    <div class="card-header-row">
+                        <span class="category-tag" id="display-category">Industrial Machinery</span>
+                        <div class="rating">
+                            <i class="fas fa-star"></i> 5.0
+                        </div>
+                    </div>
+                    <h3 id="display-title-text">Industrial Item Name</h3>
+                    <p class="location"><i class="fas fa-map-marker-alt"></i> Your Location</p>
+                    <div class="price-row">
+                        <span class="price">$<span id="display-price">0</span></span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = checkSession();
+            if (!user) {
+                alert('You must be logged in to post an ad.');
+                window.location.href = 'auth.html';
+                return;
+            }
+        });
+
+        // Real-time updates
+        const inputs = {
+            'input-title': 'display-title-text',
+            'input-price': 'display-price',
+            'input-condition': 'display-condition',
+        };
+
+        for (const [inputId, displayId] of Object.entries(inputs)) {
+            document.getElementById(inputId).addEventListener('input', (e) => {
+                document.getElementById(displayId).innerText = e.target.value || (inputId === 'input-price' ? '0' : 'Item Name');
+            });
+        }
+
+        // Category specific logic (just text update for now)
+        document.getElementById('input-category').addEventListener('change', (e) => {
+            document.getElementById('display-category').innerText = e.target.value;
+        });
+
+        // Image Preview Mock
+        document.getElementById('input-image').addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) {
+                // In a real app we'd readURL, here we just change the alt or mock
+                document.getElementById('display-image').src = 'https://via.placeholder.com/300x200?text=Uploaded+Image';
+            }
+        });
+    </script>
+</body>
+
+</html>
